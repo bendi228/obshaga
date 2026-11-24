@@ -37,7 +37,7 @@ def ask_agent(user_text):
     try:
         # Отправляем запрос в программу Ollama
         response = ollama.chat(
-            model="qwen3:8b",
+            model="qwen3:8b", #в случае изменения модели укажите ее имя здесь
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": user_text},
