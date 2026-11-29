@@ -1,19 +1,21 @@
 import csv
 import hashlib
 from datetime import datetime
-now = datetime.now().isoformat()
-data = {}
-with open("log.csv", mode="r", encoding="utf-8") as file:
-    reader = csv.reader(file, delimiter=";")
-    next(reader)
-    for line in reader:
-        date = line[0]
-        time = line[1]
-        case_id = int(line[2])
-        activity = line[3]
-        category = line[4]
-        action = line[5]
-        old_hash = line[6]
-        now_hash = line[7]
-        data[case_id] = [date, time, activity, category, action, old_hash, now_hash]
-print(data)
+
+
+
+def logger(case_id, activity, category, action):
+    with open("log.csv", mode="r", encoding="utf-8") as file:
+        reader = csv.reader(file, delimiter=";")
+        next(reader)
+        for line in reader:
+            old_hash = line[7]
+    with open('log.csv', 'a', encoding="utf-8", newline='') as file:
+        writer = csv.writer(file, delimiter=";")
+        now = datetime.now().isoformat()
+        date = now[:10]
+        time = now[11:19]
+        to_hash = str(date)+str(time)+str(case_id)+str(activity)+str(category)+str(action)+str(old_hash)
+        new_hash = hashlib.sha256(to_hash.encode()).hexdigest()
+        dat = [date, time, case_id, activity, category, action, old_hash, new_hash]
+        writer.writerow(dat)
