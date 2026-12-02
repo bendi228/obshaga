@@ -49,11 +49,10 @@ def ask_agent(user_text):
 
 
         raw_reply = response["message"]["content"].strip()
-        print(response['model'])
-        print(raw_reply)
+
 
         parts = raw_reply.split("|")
-        print(parts)
+
 
         if len(parts) == 3:
             category = parts[0].strip()
