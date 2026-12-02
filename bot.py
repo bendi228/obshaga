@@ -1,8 +1,10 @@
 import logging
 import telebot
+import csv
 from config import TOKEN
 from agent import ask_agent
 from logger import logger
+from report import reporter
 telebot.logger.setLevel(logging.DEBUG)
 
 bot = telebot.TeleBot(TOKEN)
@@ -11,13 +13,31 @@ bot = telebot.TeleBot(TOKEN)
 @bot.message_handler(commands=['start'])
 def welcome(message):
     bot.send_message(
-        message.chat.id, 'Привет! Добро пожаловать в лучшего бота нашего общежития, я постараюсь ответить на все твои вопросы!!'
+        message.chat.id, 'Привет! Добро пожаловать в лучшего бота нашего общежития, я постараюсь ответить на все твои вопросы!'
     )
 @bot.message_handler(commands=['report'])
 def report(message):
-    bot.send_message(
-        message.chat.id,''
+    stat = reporter()
+    bot.send_message(message.chat.id,
+                     f'статистика: \n 'f'передано человеку: {stat[0]}  \n ответил сам: {stat[1]}  \n отказал в ответе: {stat[2]}  \n жалоб подано: {stat[3]} \n задано вопросов: {stat[4]} \n заявок создано: {stat[5]} \n написали не по теме: {stat[6]} \n ошибки: {stat[7]}'
     )
+@bot.message_handler(commands=['verification'])
+def verifivation(message):
+    c = 0
+    with open("log.csv", mode="r", encoding="utf-8") as file:
+        reader = csv.reader(file, delimiter=";")
+        next(reader)
+        l = list(reader)
+        for line in range(len(l) - 1):
+            if l[line][7] != l[line + 1][6]:
+                bot.send_message(message.chat.id,f'Хэш цепочка повреждена в {line} строке ')
+                c += 1
+    if c == 0:
+        bot.send_message(message.chat.id,'Хэш цепочка целостна')
+    else:
+        bot.send_message(message.chat.id, f'Хэш цепочка поврезждена {c} раз')
+
+
 @bot.message_handler(content_types=["text"])
 def handle_text(message):
     case_id = message.message_id
