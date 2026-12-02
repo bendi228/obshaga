@@ -63,9 +63,9 @@ def ask_agent(user_text):
 
             return "не по теме", "передал человеку", raw_reply
 
-    except Exception as e:
+    except :
 
-        print("Произошла ошибка связи с нейросетью:", e)
+        
         return (
             "ошибка",
             "передал человеку",
