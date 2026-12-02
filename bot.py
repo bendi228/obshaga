@@ -5,6 +5,7 @@ from config import TOKEN
 from agent import ask_agent
 from logger import logger
 from report import reporter
+
 telebot.logger.setLevel(logging.DEBUG)
 
 bot = telebot.TeleBot(TOKEN)
@@ -30,12 +31,12 @@ def verifivation(message):
         l = list(reader)
         for line in range(len(l) - 1):
             if l[line][7] != l[line + 1][6]:
-                bot.send_message(message.chat.id,f'Хэш цепочка повреждена в {line} строке ')
+                bot.send_message(message.chat.id,f'Хэш цепочка повреждена в {line + 3} строке ')
                 c += 1
     if c == 0:
         bot.send_message(message.chat.id,'Хэш цепочка целостна')
     else:
-        bot.send_message(message.chat.id, f'Хэш цепочка поврезждена {c} раз')
+        bot.send_message(message.chat.id, f'Хэш цепочка повреждена {c} раз')
 
 
 @bot.message_handler(content_types=["text"])
