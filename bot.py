@@ -57,7 +57,23 @@ def handle_text(message):
 
     bot.send_message(message.chat.id, answer)
     logger(case_id, '3_отправленно_пользователю', category, action)
+    try:
+        bot.delete_message(message.chat.id, wait_msg.message_id)
+    except:
+        pass
 
+@bot.message_handler(
+    content_types=[
+        'photo',
+        'sticker',
+        'voice',
+        'video',
+        'document',
+        'audio',
+        'location',
+        'contact',
+    ]
+)
 if __name__ == '__main__':
     bot.remove_webhook()
     bot.infinity_polling()
