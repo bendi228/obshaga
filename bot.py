@@ -71,9 +71,12 @@ def handle_text(message):
         'document',
         'audio',
         'location',
-        'contact',
-    ]
-)
+        'contact',])
+def handle_non_text(message):
+    bot.reply_to(
+        message,
+        '⚠️ Извините, я принимаю только текстовые сообщения.\nПожалуйста, опишите вашу проблему или вопрос текстом.',)
+
 if __name__ == '__main__':
     bot.remove_webhook()
     bot.infinity_polling()
