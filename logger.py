@@ -8,6 +8,7 @@ def logger(case_id, activity, category, action):
     with open("log.csv", mode="r", encoding="utf-8") as file:
         reader = csv.reader(file, delimiter=";")
         next(reader)
+        old_hash = '0' * 64
         for line in reader:
             old_hash = line[7]
     with open('log.csv', 'a', encoding="utf-8", newline='') as file:
