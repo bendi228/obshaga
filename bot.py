@@ -5,6 +5,7 @@ from config import TOKEN
 from agent import ask_agent
 from logger import logger
 from report import reporter
+import hashlib
 
 telebot.logger.setLevel(logging.DEBUG)
 
