@@ -30,14 +30,16 @@ def verifivation(message):
         next(reader)
         l = list(reader)
         for line in range(len(l) - 1):
-            if l[line][7] != l[line + 1][6]:
-                bot.send_message(message.chat.id,f'Хэш цепочка повреждена в {line + 3} строке ')
-                c += 1
-    if c == 0:
-        bot.send_message(message.chat.id,'Хэш цепочка целостна')
-    else:
-        bot.send_message(message.chat.id, f'Хэш цепочка повреждена {c} раз')
-
+            my_line = (str(l[line][0]) + str(l[line][1]) + str(l[line][2])+str(l[line][3])+str(l[line][4])+str(l[line][5])+str(l[line][6]))
+            my_hash = hashlib.sha256(my_line.encode()).hexdigest()
+            hash_drun = l[line+1][6]
+            if my_hash != hash_drun:
+                bot.send_message(message.chat.id, f'Хэш цепочка повреждена в {line + 1} строке ')
+                c +=1
+        if c == 0:
+            bot.send_message(message.chat.id,'Хэш цепочка целостна')
+        else:
+            bot.send_message(message.chat.id, f'Хэш цепочка повреждена {c} раз')
 
 @bot.message_handler(content_types=["text"])
 def handle_text(message):
