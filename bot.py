@@ -6,7 +6,7 @@ from agent import ask_agent
 from logger import logger
 from report import reporter
 import hashlib
-
+from verify import verifivation
 telebot.logger.setLevel(logging.DEBUG)
 
 bot = telebot.TeleBot(TOKEN)
